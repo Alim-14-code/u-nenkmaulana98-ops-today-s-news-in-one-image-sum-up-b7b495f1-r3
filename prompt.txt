@@ -1,0 +1,10 @@
+Today's News in One Image — R3 rebuild: draw a 1024x1024 newspaper-style page
+summing up the world news of Sunday 6 December 2026 (35 real verified stories,
+1 lead + 2 big cards + grid, CONFIRMED/REPORTED/CLAIM badge + source + date
+per story, numbered world map, DATE CHECK + EXCLUDED box, stat callouts,
+legible at 300px). main.py (stdlib + Pillow only) writes /output/entry.png
+under 1 MiB. R3 hardening: DejaVu fonts ship in-repo under vendor/fonts/ and
+are loaded by repo-relative path; the rich render is wrapped in try/except
+with a minimal valid fallback PNG so the program can never exit non-zero;
+plain img.save() with no optimize=True; no network, no relative paths, no
+rmtree/chmod/remove of /output.
